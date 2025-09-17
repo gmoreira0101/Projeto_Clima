@@ -1,0 +1,50 @@
+<div [class.dark-mode]="darkMode" class="container">
+  <h1>Previsão do Tempo</h1>
+
+  <div style="text-align:right; margin-bottom:10px;">
+    <label style="cursor:pointer;">
+      <input type="checkbox" [(ngModel)]="darkMode" (change)="onDarkModeToggle()" />
+      <span style="margin-left:6px;">🌙 Dark Mode</span>
+    </label>
+  </div>
+
+
+  <div class="search">
+    <input
+      type="text"
+      [(ngModel)]="searchCity"
+      placeholder="Digite o nome da cidade"
+    />
+    <button (click)="searchWeather()">Buscar</button>
+  </div>
+
+
+  <div style="margin-bottom: 18px; text-align: center;">
+    <label>
+      <input type="radio" name="unit" [(ngModel)]="unit" value="metric" (change)="onUnitChange()" /> Celsius (°C)
+    </label>
+    <label style="margin-left: 18px;">
+      <input type="radio" name="unit" [(ngModel)]="unit" value="imperial" (change)="onUnitChange()" /> Fahrenheit (°F)
+    </label>
+  </div>
+
+
+  <div *ngIf="cityData">
+    <h2>{{ cityData.name }}, {{ cityData.country }}</h2>
+    <p>Latitude: {{ cityData.lat }} | Longitude: {{ cityData.lon }}</p>
+  </div>
+
+
+  <div *ngIf="forecast && forecast.length > 0">
+    <h3>Previsão para os próximos 5 dias</h3>
+    <div class="forecast-list">
+      <div *ngFor="let item of forecast" class="forecast-card">
+        <p><strong>{{ item.dt_txt | date: 'dd/MM/yyyy HH:mm' }}</strong></p>
+  <p>🌡️ {{ item.main.temp }} {{ unit === 'metric' ? '°C' : '°F' }}</p>
+        <p>💧 Umidade: {{ item.main.humidity }}%</p>
+  <p>🌬️ Vento: {{ item.wind.speed }} {{ unit === 'metric' ? 'm/s' : 'mph' }}</p>
+        <p>☁️ {{ item.weather[0].description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
