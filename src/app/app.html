@@ -37,11 +37,12 @@
 
   <div *ngIf="forecast && forecast.length > 0">
     <h3>Previsão para os próximos 5 dias</h3>
-    <div style="margin-bottom: 12px; text-align: center;">
+    <div style="margin-bottom: 12px; text-align: center; display: flex; justify-content: center; gap: 16px;">
       <select [(ngModel)]="cloudFilter" style="padding: 8px; border-radius: 8px; border: 1px solid #b5c6e0; width: 220px;">
         <option value="">Todas as condições</option>
         <option *ngFor="let option of cloudOptions" [value]="option">{{ option }}</option>
       </select>
+      <input type="number" [(ngModel)]="tempFilter" placeholder="Temperatura mínima" style="padding: 8px; border-radius: 8px; border: 1px solid #b5c6e0; width: 160px;" />
     </div>
     <div class="forecast-list">
       <div *ngFor="let item of filteredForecast" class="forecast-card">

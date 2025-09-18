@@ -13,6 +13,7 @@ import { WeatherService } from './weather.service';
 })
 export class App {
   cloudFilter: string = '';
+  tempFilter: number | null = null;
 
   get cloudOptions(): string[] {
     if (!this.forecast || this.forecast.length === 0) return [];
@@ -20,11 +21,25 @@ export class App {
     return options;
   }
 
+  private hasValidTemp(item: any): item is { main: { temp: number } } {
+    return item && item.main && typeof item.main.temp === 'number';
+  }
+
   get filteredForecast() {
-    if (!this.cloudFilter) return this.forecast;
-    return this.forecast.filter((item: any) =>
-      item.weather[0].description === this.cloudFilter
-    );
+    let filtered = this.forecast;
+    if (this.cloudFilter) {
+      filtered = filtered.filter((item: any) => item.weather[0].description === this.cloudFilter);
+    }
+    if (this.tempFilter !== null && this.tempFilter !== undefined) {
+      filtered = filtered.filter((item: any) => {
+        if (this.hasValidTemp(item)) {
+          const temp = item.main.temp;
+          return temp >= this.tempFilter!;
+        }
+        return false;
+      });
+    }
+    return filtered;
   }
   darkMode: boolean = false;
   foundCities: any[] = [];
