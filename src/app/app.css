@@ -1,5 +1,5 @@
 body.dark-mode {
-	background: linear-gradient(120deg, #232526 0%, #414345 100%);
+	background: #23272a; /* solid light black for dark mode */
 }
 .dark-mode.container {
 	background: #232526;
@@ -32,12 +32,15 @@ body.dark-mode {
 .dark-mode .forecast-card strong {
 	color: #00d2ff;
 }
-body, .container {
+body {
 	font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
-	background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+	background: linear-gradient(120deg, #f5f6fa 0%, #e0eafc 100%); /* light grey for light mode */
 	min-height: 100vh;
 	margin: 0;
 	padding: 0;
+}
+body.dark-mode {
+	background: #23272a; /* solid light black for dark mode */
 }
 
 .container {

@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +12,20 @@ import { WeatherService } from './weather.service';
   styleUrls: ['./app.css']
 })
 export class App {
+  cloudFilter: string = '';
+
+  get cloudOptions(): string[] {
+    if (!this.forecast || this.forecast.length === 0) return [];
+    const options = Array.from(new Set(this.forecast.map((item: any) => item.weather[0].description)));
+    return options;
+  }
+
+  get filteredForecast() {
+    if (!this.cloudFilter) return this.forecast;
+    return this.forecast.filter((item: any) =>
+      item.weather[0].description === this.cloudFilter
+    );
+  }
   darkMode: boolean = false;
   foundCities: any[] = [];
   selectedCity: string = 'São Paulo';

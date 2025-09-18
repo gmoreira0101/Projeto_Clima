@@ -37,12 +37,18 @@
 
   <div *ngIf="forecast && forecast.length > 0">
     <h3>Previsão para os próximos 5 dias</h3>
+    <div style="margin-bottom: 12px; text-align: center;">
+      <select [(ngModel)]="cloudFilter" style="padding: 8px; border-radius: 8px; border: 1px solid #b5c6e0; width: 220px;">
+        <option value="">Todas as condições</option>
+        <option *ngFor="let option of cloudOptions" [value]="option">{{ option }}</option>
+      </select>
+    </div>
     <div class="forecast-list">
-      <div *ngFor="let item of forecast" class="forecast-card">
+      <div *ngFor="let item of filteredForecast" class="forecast-card">
         <p><strong>{{ item.dt_txt | date: 'dd/MM/yyyy HH:mm' }}</strong></p>
-  <p>🌡️ {{ item.main.temp }} {{ unit === 'metric' ? '°C' : '°F' }}</p>
+        <p>🌡️ {{ item.main.temp }} {{ unit === 'metric' ? '°C' : '°F' }}</p>
         <p>💧 Umidade: {{ item.main.humidity }}%</p>
-  <p>🌬️ Vento: {{ item.wind.speed }} {{ unit === 'metric' ? 'm/s' : 'mph' }}</p>
+        <p>🌬️ Vento: {{ item.wind.speed }} {{ unit === 'metric' ? 'm/s' : 'mph' }}</p>
         <p>☁️ {{ item.weather[0].description }}</p>
       </div>
     </div>
